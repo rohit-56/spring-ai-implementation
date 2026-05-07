@@ -1,5 +1,6 @@
 package com.springai.gemini_integrate.controller;
 
+import com.springai.gemini_integrate.model.Company;
 import com.springai.gemini_integrate.service.PromptService;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 
 @RestController
@@ -35,5 +38,24 @@ public class PromptController {
       return ResponseEntity.ok().body(result);
     }
 
-    
+    // Get Top 5 Any Company laptops list with their configuration and pricing using String Template
+    @GetMapping("/v1/getLaptopDetailsUsingStringTemplate")
+    public ResponseEntity<String> getLaptopDetailsUsingStringTemplate(@RequestParam String laptopCompanyName) {
+        String result=promptService.getLaptopDetails(laptopCompanyName);
+        return ResponseEntity.ok().body(result);
+    }
+
+
+    @GetMapping("/v1/getCompaniesList")
+    public ResponseEntity<List<Company>> getCompanyListWithProgrammingLanguage(){
+        List<Company> result=promptService.getCompanyListWithProgrammingLanguage();
+        return ResponseEntity.ok().body(result);
+    }
+
+    @GetMapping("/v1/getCompaniesListUsingEntityMethod")
+    public ResponseEntity<List<Company>> getCompaniesListUsingEntityMethod(){
+        List<Company> result=promptService.getCompaniesListUsingEntityMethod();
+        return ResponseEntity.ok().body(result);
+    }
+
 }
